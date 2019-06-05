@@ -85,7 +85,10 @@ Where the `results_file` argument is optional and defaults to `results.txt`. Thi
 
 We now have a corrected stack of images. We want to use this full-frame stack to obtain a WCS solution to apply to later stacks. Before obtaining an astrometric solution, we must do the following:
 
-**(2)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define
+
+***
+
+**(1)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define
 
      roi_x = [0,1024]
      roi_y = [300,400]
@@ -96,6 +99,12 @@ We now have a corrected stack of images. We want to use this full-frame stack to
 
 This will tell you which index files to download. Wherever `astrometry` has been installed (on `irulan`, in the directory `/data/irulan/astrometry/`, place these index files in the directory `/.../astrometry/data`. 
 
+**(3)** If possible, obtain guesses for the RA and Dec (in degrees), approximate size of the overall image (in degrees), approximate minimum and maximum possible scale of the image (by default, in arcseconds per pixel). These quantities can be used to speed up astrometry.net's field solver, but are **not** necessary. 
+
+
+***
+
+We can now obtain  
 
 
 
