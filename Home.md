@@ -35,10 +35,9 @@ Follow the instructions for installation given [here.](http://astrometry.net/doc
      export PATH="/data/irulan/astrometry:$PATH"
      export PATH="/data/irulan/astrometry/bin:$PATH"
 
-
 ### Ensuring that iraf works correctly 
 
-We assume here that you installed iraf correctly. `pyraf` is a Python wrapper which is used to simplify operation of `iraf`. In order to run `PESTO_lib` you will need an `iraf` directory in your **home directory**, with a `login.cl` file and `pyraf` and `uparm` directories inside this directory. You can use the `login.cl` included here, remembering to change the following lines at the beginning of the file:
+We assume here that you installed iraf correctly. `pyraf` is a Python wrapper which is used to simplify operation of `iraf`. In order to run `PESTO_lib` you will need an `iraf` directory in your **home directory**, with a `login.cl` file and `pyraf` and `uparm` directories inside this directory. You can use the `login.cl` included [here](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/iraf_setup), remembering to change the following lines at the beginning of the file:
 
      set	home		= "/home/johndoe/iraf/"
      set	imdir		= "/tmp/johndoe/"
@@ -47,6 +46,10 @@ We assume here that you installed iraf correctly. `pyraf` is a Python wrapper wh
      set	userid		= "johndoe"
 
 To match your home directory and user id. 
+
+### astropy & photutils 
+
+Installing these is straightforward with conda, pip, etc. and you likely already have at least astropy on your own machine/on whichever server you're accessing. 
 
 ## PESTO_lib
 
