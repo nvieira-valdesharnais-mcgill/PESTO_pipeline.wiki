@@ -49,7 +49,7 @@ To match your home directory and user id.
 
 ### astropy & photutils 
 
-Installing these is straightforward with conda, pip, etc. and you likely already have at least astropy on your own machine/on whichever server you're accessing. 
+Installing these is straightforward with `conda`, `pip`, etc. and you likely already have at least `astropy` on your own machine/on whichever server you're accessing. 
 
 ## PESTO_lib
 
