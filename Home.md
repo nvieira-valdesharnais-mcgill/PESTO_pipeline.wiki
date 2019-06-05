@@ -52,7 +52,7 @@ To match your home directory and user id.
 
 This script is object-oriented and contains two classes: the `raw_PESTO_data` object and the `reduced_PESTO_data` object. Let's say you have three directories of data: one containing full-frame images (typically taken by PESTO at the beginning of observations), another containing object images (typically narrow strips of the full frame, with the target source in this strip), and another containing domeflats. 
 
-#### WCS solution
+### WCS solutions
 First, we'll build the WCS solution that will later be used for all astrometric calibration. We build a `raw_PESTO_data` object:
 
      import PESTO_lib 
@@ -128,7 +128,7 @@ Which creates the object and sets "/exports/yourobject/reduced/" to be the worki
 
 If the field is correctly solved, this will produce a new file, `object_r_reduced_wcs.fits`, which contains all of the information needed for astrometric calibration when later handling the ROI images. **Note the location** of this solution and/or store it somewhere safe, e.g. `/data/yourobject/wcs_solns`.
 
-#### Stacking region of interest images and source detection 
+### Stacking region of interest images and source detection 
 
 For region of interest images, the process is the same as outlined above, excluding the WCS solution preparation. In full:  
 
