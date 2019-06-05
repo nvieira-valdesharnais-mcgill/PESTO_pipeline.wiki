@@ -10,10 +10,18 @@ The primary two scripts in this software are `PESTO_lib.py` and `lightcurve.py`.
 * Write these results to a results text file or append the results as a row to an existing file 
 
 With large datasets, you can extract these properties for several stacks of images, writing each time to the same results file, and thus obtain all the information needed to produce a light curve. `lightcurve.py` allows you to: 
-* Clean up the results files (remove rows where no source is found and other tools described further below)
+* Clean up the results files (remove rows where no source is found and other tools described [further below])
+* Use the light curves of alternate sources in the same field to build a weather database and apply a correction to the light curves of the target of interest in order to remove the effects of weather on the light curve
+* Plot light curves of these objects using the (corrected) results files 
+* Obtain Lomb-Scargle periodograms, or simple Fast Fourier Transforms, for the light curves associated with the results files 
+* Fit a decaying exponential to the periodograms to correct for Poisson noise 
+* Plot false alarm probabilities: the likelihood that some signal in a periodogram could be produced by random Gaussian noise
+* Fit up to 6 peaks in a given periodogram 
+* Compare the periodograms of different sources 
 
-The latter allows you to p 
-Two others, `lib_test.py` and `minima_test.py`, are used to debug and test the software. Running through the function `run_all()` in `lib_test.py` will give you a good idea what functions are at your disposal to solve the inverse problem. Running through `cloud_killer.py` will tell you how we then take the albedo maps inferred from multiple 24h periods and combine them to try and make cloudless albedo maps. 
+The `PESTO_lib.py` module makes use of the `datared.py` and `aperturephotometry.py` modules for data reduction and photometry/source detection, respectively. Another script, `PESTO_utils.py`, allows one to examine the headers and other quantities in the .fits files which make up a raw dataset. 
+
+These scripts do not include the ability to produce reduced images, detect a source, etc. for several stacks within some giant dataset. Instead, these scripts must be written depending on the user and the source of interest. However, example scripts which we used when performing our analysis of MAXI J1820+070 and GRB 180618A are included [here.](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples)
 
 
 ## PESTO_lib
