@@ -36,7 +36,7 @@ Follow the instructions for installation given [here.](http://astrometry.net/doc
      export PATH="/data/irulan/astrometry/bin:$PATH"
 
 
-### .bashrc
+### Ensuring that iraf works correctly 
 
 ## PESTO_lib
 
