@@ -150,7 +150,7 @@ For region of interest images, the process is the same as outlined above, exclud
      data.pyraf_reduction(results)
      reduced_data = data.extract_reduced_images(target+"/"+name, name_reduc)
 
-We can now merge our new reduced image file (let's say `object_r_reduced.fits` again). If we stored our previous solution as `wcs_soln_yourobject_r.fits` in `/data/yourobject/wcs_solns/`,
+We can now merge our new reduced image file (let's say `object_r_reduced.fits` again) with our previously found WCS solution. If we stored our previous solution as `wcs_soln_yourobject_r.fits` in `/data/yourobject/wcs_solns/`,
 
      wcs_location = /data/yourobject/wcs_solns/wcs_soln_yourobject_r.fits
      reduced_data.WCS_merge(wcs_location) 
@@ -176,7 +176,7 @@ Where the results argument is passed to ensure that the results of photometry ar
 
 **(2)** Save a plot showing both the reduced object image and the results of image segmentation to a .png with the name `segmentationtest_object_r_reduced.png`. 
 
-**(3)** Parse all sources for a source within the given RA and Dec bounds. If one is located, the x minima for its position (in pix), y minima, source size (area in pixels), flux (photon counts), and error on this flux are added to the row previously begun in the results file. If no valid source is found, the flat NO SOURCE FOUND is added to the row and the row is ended. 
+**(3)** Parse all sources for a source within the given RA and Dec bounds. If one is located, the x minima for its position (in pix), y minima, source size (area in pixels), flux (photon counts), and error on this flux are added to the row previously begun in the results file. If no valid source is found, the flag NO SOURCE FOUND is added to the row and the row is ended. 
 
 All of these steps yield just one data point for a light curve: the time, error on time, flux, and error on the flux of a specific source. 
 
