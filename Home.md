@@ -25,15 +25,16 @@ The temporal resolution is the biggest strength of the PESTO instrument, so maki
 
 ## Installing the required modules 
 
-`PESTO_lib`, `datared`, and `aperturephotometry` were optimized for use on the `irulan` server of McGill University. This server already contains all of the required modules. We assume here that you have access to this server or some other. 
+`PESTO_lib`, `datared`, and `aperturephotometry` were optimized for use on the `irulan` server of McGill University. This server already contains all of the required modules. We assume here that you have access to this server or some other. `lightcurve.py`, conversely, can be used on any machine that has `astropy` (which comes with most scientific python installations, such as anaconda).  
 
 ### astrometry.net 
 
-Follow the instructions for installation given [here.](http://astrometry.net/doc/readme.html#installing). If you are on `irulan`, add the following to your .bashrc: 
+Follow the instructions for installation given [here.](http://astrometry.net/doc/readme.html#installing) If you are on `irulan`, add the following to your .bashrc: 
 
      export PATH="/sbin/:$PATH"
      export PATH="/data/irulan/astrometry:$PATH"
      export PATH="/data/irulan/astrometry/bin:$PATH"
+
 
 ### .bashrc
 
