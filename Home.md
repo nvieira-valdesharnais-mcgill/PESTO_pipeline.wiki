@@ -11,8 +11,8 @@ The primary two scripts in this software are `PESTO_lib.py` and `lightcurve.py`.
 
 With large datasets, you can extract these properties for several stacks of images, writing each time to the same results file, and thus obtain all the information needed to produce a light curve. `lightcurve.py` allows you to: 
 * Clean up the results files (remove rows where no source is found and other tools described [further below](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/wiki#lightcurve))
+* Plot light curves of these objects using the (corrected) results files
 * Use the light curves of alternate sources in the same field to build a weather database and apply a correction to the light curves of the target of interest in order to remove the effects of weather on the light curve
-* Plot light curves of these objects using the (corrected) results files 
 * Obtain Lomb-Scargle periodograms, or simple Fast Fourier Transforms, for the light curves associated with the results files 
 * Fit a decaying exponential to the periodograms to correct for Poisson noise 
 * Plot false alarm probabilities: the likelihood that some signal in a periodogram could be produced by random Gaussian noise
