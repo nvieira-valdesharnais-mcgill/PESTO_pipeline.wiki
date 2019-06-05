@@ -164,7 +164,7 @@ Note that, if we found an offset between the full-frames and the ROI images, the
 
 And we can now look for a specific source. We should have a minimum and maximum bound for the RA and Dec of the source we are interested in. Furthermore, we must select a threshold factor which will allow us to declare whether a cluster of pixels is a source. The default for this quantity is 3.0, which ensures that a source in the reduced image must: 
 * Be a cluster of at least 7 pixels 
-* Have a flux (photon counts at these pixels) larger than the background of the image (computed as the median) **plus** 3.0 times the threshold factor 
+* Have a flux (photon counts at these pixels) larger than the background of the image (computed as the median) **plus** 3.0 times the RMS deviation of the background 
 
 For images with a very high signal to noise ratio, this factor should be larger to avoid picking out erroneous sources. When noise is more significant, the number should be lower. If we have a total exposure time in the stack of 1 s (e.g. a 100-image stack of 10 ms exposures), a reasonable value would be 2.0. We can then perform photometry:
 
