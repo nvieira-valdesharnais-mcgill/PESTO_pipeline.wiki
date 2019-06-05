@@ -88,12 +88,19 @@ We now have a corrected stack of images. We want to use this full-frame stack to
 
 ***
 
-**(1)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define
+**(1)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define, **in python** 
 
      roi_x = [0,1024]
      roi_y = [300,400]
 
-**(2)** Determine approximately what area of the sky the images fall on and which [index files](http://astrometry.net/doc/readme.html#getting-index-files) are needed to solve this area of the sky. This can be done in a number of ways: we probably know the approximate RA and Dec of our source interest or the object images themselves might contain headers indicating the RA and Dec at some point in the image. Say our source is at ~ 275.5 +11.6. Once we know these coordinates, we can use the astrometry.net tool `get-healpix` (on the command line outside of python) to determine which index files we should download
+Note that, if the observatory shifts between taking full frame images and taking region of interest images, roi_x and roi_y will need to be adjusted. Unfortunately, this is not indicated in any sorts of headers, and can only be verified via some .fits viewer such as [DS9.](http://ds9.si.edu/site/Home.html) For example, if the region of interest images are 40 pixels to the right (+x direction) of the full-frames and 20 pixels below (-y direction), we would instead define
+
+     roi_x = [40, 1064]
+     roi_y = [280, 380] 
+
+If we wish to use this WCS solution on the region of interest data. 
+
+**(2)** Determine approximately what area of the sky the images fall on and which [index files](http://astrometry.net/doc/readme.html#getting-index-files) are needed to solve this area of the sky. This can be done in a number of ways: we probably know the approximate RA and Dec of our source interest or the object images themselves might contain headers indicating the RA and Dec at some point in the image. Say our source is at ~ 275.5 +11.6. Once we know these coordinates, we can use the astrometry.net tool `get-healpix` **(on the command line outside of python)** to determine which index files we should download
 
      get-healpix 275.5 11.6 
 
@@ -101,10 +108,24 @@ This will tell you which index files to download. Wherever `astrometry` has been
 
 **(3)** If possible, obtain guesses for the RA and Dec (in degrees), approximate size of the overall image (in degrees), approximate minimum and maximum possible scale of the image (by default, in arcseconds per pixel). These quantities can be used to speed up astrometry.net's field solver, but are **not** necessary. 
 
-
 ***
 
-We can now obtain  
+We can now return to python and obtain a WCS solution. We'll first extract the reduced image and create a `reduced_PESTO_data` object:
+
+     name_reduc = "reduced"
+     reduced_data = data.extract_reduced_images(target+name, name_reduc)
+
+Which creates the object and sets "/exports/yourobject/reduced/" to be the working directory for any further processing of `object_r_reduced.fits`. We'll now perform astrometric calibration:
+
+     ra_guess = 275.5 
+     dec_guess = 11.6
+     rad_guess = 0.1  
+     min_scale_guess = 0.1 # in arcseconds per pixel
+     max_scale_guess = 1.0  
+
+     reduced_data.astrometry(roi_x, roi_y, ra_guess, dec_guess, rad_guess, min_scale_guess, max_scale_guess)
+
+If the field is correctly solved, this will produce a new file, `object_r_reduced_wcs.fits`, which contains all of the information needed for astrometric calibration when later handling the region of interest images. 
 
 
 
