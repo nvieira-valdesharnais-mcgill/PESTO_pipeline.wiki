@@ -168,7 +168,7 @@ For images with a very high signal to noise ratio, this factor should be larger 
      ra_bounds = [275.0, 276.0]
      dec_bounds = [11.3, 11.9]
      thresh = 2.0
-     reduced_data.photometry(thresh, ra_bounds, dec_bounds, results) 
+     reduced_data.photometry(ra_bounds, dec_bounds, thresh, results) 
 
 Where the results argument is passed to ensure that the results of photometry are written to the same results file as is used when doing data reduction. The above does the following: 
 
