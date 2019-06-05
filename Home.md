@@ -85,12 +85,12 @@ Where the `results_file` argument is optional and defaults to `results.txt`. Thi
 
 We now have a corrected stack of images. We want to use this full-frame stack to obtain a WCS solution to apply to later stacks. Before obtaining an astrometric solution, we must do the following:
 
-1. Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define
+**(2)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define
 
      roi_x = [0,1024]
      roi_y = [300,400]
 
-2. Determine approximately what area of the sky the images fall on and which [index files](http://astrometry.net/doc/readme.html#getting-index-files) are needed to solve this area of the sky. This can be done in a number of ways: we probably know the approximate RA and Dec of our source interest or the object images themselves might contain headers indicating the RA and Dec at some point in the image. Say our source is at ~ 275.5 +11.6. Once we know these coordinates, we can use the astrometry.net tool `get-healpix` (on the command line outside of python) to determine which index files we should download
+**(2)** Determine approximately what area of the sky the images fall on and which [index files](http://astrometry.net/doc/readme.html#getting-index-files) are needed to solve this area of the sky. This can be done in a number of ways: we probably know the approximate RA and Dec of our source interest or the object images themselves might contain headers indicating the RA and Dec at some point in the image. Say our source is at ~ 275.5 +11.6. Once we know these coordinates, we can use the astrometry.net tool `get-healpix` (on the command line outside of python) to determine which index files we should download
 
      get-healpix 275.5 11.6 
 
