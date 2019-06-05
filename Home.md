@@ -1,4 +1,4 @@
-Before attempting to use this software, it may be useful to read the two final reports ([first](https://drive.google.com/open?id=11gWzk-upQr7CrBoPw4R-6_hCHLWZUn8H), [second](https://drive.google.com/open?id=18plx2RG3iOkIKztnz_5RzgngR6MMrB8A)) we (Nicholas and Valérie) wrote, which describes the development and use of this tool to analyze the transient binary black hole system MAXI J1820+070.
+Before attempting to use this software, it may be useful to read the two final reports ([first](https://drive.google.com/open?id=11gWzk-upQr7CrBoPw4R-6_hCHLWZUn8H), [second](https://drive.google.com/open?id=18plx2RG3iOkIKztnz_5RzgngR6MMrB8A)) we (Nicholas and Valérie) wrote which describe the development and use of this tool to analyze the transient binary black hole system MAXI J1820+070.
 
 # How to use this software:
 
@@ -22,6 +22,12 @@ With large datasets, you can extract these properties for several stacks of imag
 The `PESTO_lib.py` module makes use of the `datared.py` and `aperturephotometry.py` modules for data reduction and photometry/source detection, respectively. Another script, `PESTO_utils.py`, allows one to examine the headers and other quantities in the .fits files which make up a raw dataset. 
 
 The temporal resolution is the biggest strength of the PESTO instrument, so making hundreds or even thousands of stacks which collectively span an hour or two of observations is the best use of this instrument. However, these scripts do not include tools to automate the process of producing reduced images, detecting a source, etc. for several stacks within some giant dataset. Instead, these scripts must be written to the specifications of the user and the source of interest. However, example scripts which we used when performing our analysis of MAXI J1820+070 and GRB 180618A are included [here.](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples)
+
+## Installing the required modules 
+
+`PESTO_lib`, `datared`, and `aperturephotometry` were optimized for use on the `irulan` server of McGill University. We assume here that you have access this server or some other. 
+
+### .bashrc
 
 ## PESTO_lib
 
