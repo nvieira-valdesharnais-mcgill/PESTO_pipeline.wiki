@@ -50,4 +50,20 @@ To match your home directory and user id.
 
 ## PESTO_lib
 
+This script is object-oriented and contains two classes: the `raw_PESTO_data` object and the `reduced_PESTO_data` object. Let's say you have three directories of data: one containing full-frame images (typically taken by PESTO at the beginning of observations), another containing object images (typically narrow strips of the full frame, with the target source in this strip), and another containing domeflats. 
+
+First, we'll build the WCS solution that will later be used for all astrometric calibration. We will build a `raw_PESTO_data` object:
+
+     import PESTO_lib 
+
+     fullframes = "/data/yourobject/fullframes/"
+     domeflats = "/data/yourobject/domeflats/"
+     location = [fullframes, domeflats]
+     imtype = ["object", "calibration"] # the image type for each directory
+     name = "working_directory"
+     target = "/exports/yourobject/"
+
+     data = PESTO_lib.raw_PESTO_data(location, imtype, name, target)
+     
+
 ## lightcurve
