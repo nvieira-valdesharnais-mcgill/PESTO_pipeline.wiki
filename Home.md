@@ -92,12 +92,12 @@ We now have a corrected stack of images. We want to use this full-frame stack to
 
 ***
 
-**(1)** Examine the **region of interest images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. Our region of interest might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define, **in python** 
+**(1)** Examine the **region of interest (ROI) images (not the full-frames)** and determine what region these strips span. For example, our full-frame might be 1024 x 1024 pixels. The ROI might span the strip from 0 to 1024 on the x-axis and 300 to 400 on the y-axis. We'll therefore define, **in python** 
 
      roi_x = [0,1024]
      roi_y = [300,400]
 
-Note that, if the observatory shifts between taking full frame images and taking region of interest images, roi_x and roi_y will need to be adjusted. Unfortunately, this is not indicated in any sorts of headers, and can only be verified via some .fits viewer such as [DS9.](http://ds9.si.edu/site/Home.html) For example, if the region of interest images are 40 pixels to the right (+x direction) of the full-frames and 20 pixels below (-y direction), we would instead define
+Note that, if the observatory shifts between taking full frame images and taking ROI images, roi_x and roi_y will need to be adjusted. Unfortunately, this is not indicated in any sorts of headers, and can only be verified via some .fits viewer such as [DS9.](http://ds9.si.edu/site/Home.html) For example, if the ROI images are 40 pixels to the right (+x direction) of the full-frames and 20 pixels below (-y direction), we would instead define
 
      roi_x = [40, 1064]
      roi_y = [280, 380] 
@@ -133,7 +133,7 @@ If the field is correctly solved, this will produce a new file, `object_r_reduce
 
 ### Stacking region of interest images and source detection 
 
-For region of interest images, the process is the same as outlined above, excluding the WCS solution preparation. In full:  
+For ROI images, the process is the same as outlined above, excluding the WCS solution preparation. In full:  
 
      import PESTO_lib 
 
