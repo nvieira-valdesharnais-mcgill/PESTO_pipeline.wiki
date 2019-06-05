@@ -21,8 +21,7 @@ With large datasets, you can extract these properties for several stacks of imag
 
 The `PESTO_lib.py` module makes use of the `datared.py` and `aperturephotometry.py` modules for data reduction and photometry/source detection, respectively. Another script, `PESTO_utils.py`, allows one to examine the headers and other quantities in the .fits files which make up a raw dataset. 
 
-These scripts do not include tools to automate the process of producing reduced images, detecting a source, etc. for several stacks within some giant dataset. Instead, these scripts must be written depending on the user and the source of interest. However, example scripts which we used when performing our analysis of MAXI J1820+070 and GRB 180618A are included [here.](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples)
-
+The temporal resolution is the biggest strength of the PESTO instrument, so making hundreds or even thousands of stacks which collectively span an hour or two of observations is the best use of this instrument. However, these scripts do not include tools to automate the process of producing reduced images, detecting a source, etc. for several stacks within some giant dataset. Instead, these scripts must be written to the specifications of the user and the source of interest. However, example scripts which we used when performing our analysis of MAXI J1820+070 and GRB 180618A are included [here.](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples)
 
 ## PESTO_lib
 
