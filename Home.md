@@ -42,27 +42,4 @@ The hard part. Mention placement of iraf directory with login.cl, pyraf and upar
 
 ## PESTO_lib
 
-A series of helper functions have been written to import EPIC data, compute the forward model as defined in Cowan et al., and compute the Bayesian probabilities required by the `emcee` module which handles all of the MCMC. These are documented [here.](https://github.com/nvieira-mcgill/cloud_killer/wiki/cloud_killer_lib) 
-
-In this section, we instead show everything which can actually be done with `cloud_killer_lib`. We look at the light curve from day 400 of the EPIC data (where day 1 was 13 June 2015) for example. We prepare an 8-slice albedo map. Note that, at present, certain functions can only be used with 6 OR 8-slice albedo maps. 
-
-
-First, to see the raw EPIC data:
- 
-    import cloud_killer_lib as ck_lib
-    test_date = 400
-    ck_lib.EPIC_data(test_date)
-
-
-This produces a plot of the raw EPIC lightcurve for this date. To perform the actual MCMC and obtain a Markov chain for this day of EPIC data, we set a number of walkers, a number of steps to take, and the number of longitudinal slices in our albedo map:
-
-    nwalkers = 100
-    nsteps = 500
-    ndim = 8
-    chain = ck_lib.make_chain(nwalkers, nsteps, ndim, day=test_date)
-
-
-Which returns a Markov chain composed of `nwalkers` walkers which take `nsteps` steps in an `ndim`-dimensional albedo-space. We can then plot all of the walkers' paths, to see if the walkers have successfully burnt in.
-
-
 ## lightcurve
