@@ -38,7 +38,7 @@ Follow the instructions for installation given [here.](http://astrometry.net/doc
 
 ### Ensuring that iraf works correctly 
 
-We assume here that you installed iraf correctly. In order to run `PESTO_lib` you will need an `iraf` directory in your **home directory**, with a `login.cl` file and `pyraf` and `uparm` directories inside this directory. You can use the `login.cl` included here, remembering to change the following lines at the beginning of the file:
+We assume here that you installed iraf correctly. `pyraf` is a Python wrapper which is used to simplify operation of `iraf`. In order to run `PESTO_lib` you will need an `iraf` directory in your **home directory**, with a `login.cl` file and `pyraf` and `uparm` directories inside this directory. You can use the `login.cl` included here, remembering to change the following lines at the beginning of the file:
 
      set	home		= "/home/johndoe/iraf/"
      set	imdir		= "/tmp/johndoe/"
@@ -52,7 +52,7 @@ To match your home directory and user id.
 
 This script is object-oriented and contains two classes: the `raw_PESTO_data` object and the `reduced_PESTO_data` object. Let's say you have three directories of data: one containing full-frame images (typically taken by PESTO at the beginning of observations), another containing object images (typically narrow strips of the full frame, with the target source in this strip), and another containing domeflats. 
 
-First, we'll build the WCS solution that will later be used for all astrometric calibration. We will build a `raw_PESTO_data` object:
+First, we'll build the WCS solution that will later be used for all astrometric calibration. We build a `raw_PESTO_data` object:
 
      import PESTO_lib 
 
@@ -65,5 +65,28 @@ First, we'll build the WCS solution that will later be used for all astrometric 
 
      data = PESTO_lib.raw_PESTO_data(location, imtype, name, target)
      
+Several things can be done with this `data` object. To see properties of the object with `PESTO_utils`, import the module and use any of its functions on the `data` object. We'll stick to `PESTO_lib` and make the preparations necessary for image stacking:
+
+     data.produce_lists()
+     data.make_working_directory()
+
+The first call makes lists of which files in the `fullframes` directory (which contains object images) and `domeflats` directory (which contains calibration images) correspond to which filter (g, r, i or z). The second call produces a working directory in the `target` directory defined above with the name `name`. This directory is populated with the files in your `iraf` directory (if correctly placed in your home directory), the .fits files in both of the image directories, and .txt files of the form `object_list_r.txt` and `r_list.txt`. The former contains a list of all of the full frame images in the r band and the latter contains a list of all the calibration images in the r band. These lists will be read by `pyraf` when stacking images. 
+
+For simplicity, we will assume that your data was taken in only one filter, the r band. If this is not the case, the following steps are carried out in each band in parallel. We'll make a reduced (stacked) object image: 
+
+     data.pyraf_reduction(results_file="fullframe_results.txt")
+
+Where the `results_file` argument is optional and defaults to `results.txt`. This will run the script `datared.py`, which will do the following:
+* Stack the calibration images into one large calibration image
+* Subtract this calibration image from each of the object images 
+* Stack these corrected object images into one single reduced image, and save this file to `object_r_reduced.fits`
+* Compute the number of object images stacked, the total exposure time of the stack (the sum of individual exposures) in ms, the error on this sum, the time of observation for the stack (mean of the timestamp of each object image), and the error on this time 
+* Add these quantities to the results file as a row of tab-delimited entries  
+
+
+
+
+
+
 
 ## lightcurve
