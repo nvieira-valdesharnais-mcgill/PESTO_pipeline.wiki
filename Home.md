@@ -25,7 +25,7 @@ The temporal resolution is the biggest strength of the PESTO instrument, so maki
 
 ## Installing the required modules 
 
-`PESTO_lib`, `datared`, and `aperturephotometry` were optimized for use on the `irulan` server of McGill University. This server already contains all of the required modules. We assume here that you have access to this server or some other. `lightcurve.py`, conversely, can be used on any machine that has `astropy` (which comes with most scientific python installations, such as anaconda).  
+`PESTO_lib`, `datared`, and `aperturephotometry` were optimized for use on the `irulan` server of McGill University. This server already contained all of the required modules, except for astrometry.net, which we installed. We assume here that you have access to this server or some other. `lightcurve.py`, conversely, can be used on any machine that has `astropy` (which comes with most scientific python installations, such as anaconda).  
 
 ### astrometry.net 
 
@@ -37,6 +37,8 @@ Follow the instructions for installation given [here.](http://astrometry.net/doc
 
 
 ### Ensuring that iraf works correctly 
+
+The hard part. Mention placement of iraf directory with login.cl, pyraf and uparm in home directory.
 
 ## PESTO_lib
 
