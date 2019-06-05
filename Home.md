@@ -1,4 +1,4 @@
-Before attempting to use this software, it may be useful to read the two final reports ([first](https://drive.google.com/open?id=1XXdT_DevS6s2n3VMYHRIcqlLDlAOTqdi), [second](https://drive.google.com/open?id=1LEfWSHKVi8ZY5COzDGT0lxLvkkiKmoqC)) we (Nicholas and Valérie) wrote, which describes the development and use of this tool to analyze the transient binary black hole system MAXI J1820+070.
+Before attempting to use this software, it may be useful to read the two final reports ([first](https://drive.google.com/open?id=11gWzk-upQr7CrBoPw4R-6_hCHLWZUn8H), [second](https://drive.google.com/open?id=18plx2RG3iOkIKztnz_5RzgngR6MMrB8A)) we (Nicholas and Valérie) wrote, which describes the development and use of this tool to analyze the transient binary black hole system MAXI J1820+070.
 
 # How to use this software:
 
