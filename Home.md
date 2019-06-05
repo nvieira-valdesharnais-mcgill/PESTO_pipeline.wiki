@@ -38,7 +38,15 @@ Follow the instructions for installation given [here.](http://astrometry.net/doc
 
 ### Ensuring that iraf works correctly 
 
-The hard part. Mention placement of iraf directory with login.cl, pyraf and uparm in home directory.
+We assume here that you installed iraf correctly. In order to run `PESTO_lib` you will need an `iraf` directory in your **home directory**, with a `login.cl` file and `pyraf` and `uparm` directories inside this directory. You can use the `login.cl` included here, remembering to change the following lines at the beginning of the file:
+
+     set	home		= "/home/johndoe/iraf/"
+     set	imdir		= "/tmp/johndoe/"
+     set	cache		= "U_CACHEDIR"
+     set	uparm		= "home$uparm/"
+     set	userid		= "johndoe"
+
+To match your home directory and user id. 
 
 ## PESTO_lib
 
