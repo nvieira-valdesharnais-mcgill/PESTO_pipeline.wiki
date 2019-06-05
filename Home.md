@@ -52,6 +52,7 @@ To match your home directory and user id.
 
 This script is object-oriented and contains two classes: the `raw_PESTO_data` object and the `reduced_PESTO_data` object. Let's say you have three directories of data: one containing full-frame images (typically taken by PESTO at the beginning of observations), another containing object images (typically narrow strips of the full frame, with the target source in this strip), and another containing domeflats. 
 
+#### WCS solution
 First, we'll build the WCS solution that will later be used for all astrometric calibration. We build a `raw_PESTO_data` object:
 
      import PESTO_lib 
@@ -98,15 +99,15 @@ Note that, if the observatory shifts between taking full frame images and taking
      roi_x = [40, 1064]
      roi_y = [280, 380] 
 
-If we wish to use this WCS solution on the region of interest data. 
+If we wish to use this WCS solution on the ROI data. **There is usually no offset present**, but it is worth the time to compare full-frame images and object images in DS9. 
 
 **(2)** Determine approximately what area of the sky the images fall on and which [index files](http://astrometry.net/doc/readme.html#getting-index-files) are needed to solve this area of the sky. This can be done in a number of ways: we probably know the approximate RA and Dec of our source interest or the object images themselves might contain headers indicating the RA and Dec at some point in the image. Say our source is at ~ 275.5 +11.6. Once we know these coordinates, we can use the astrometry.net tool `get-healpix` **(on the command line outside of python)** to determine which index files we should download
 
      get-healpix 275.5 11.6 
 
-This will tell you which index files to download. Wherever `astrometry` has been installed (on `irulan`, in the directory `/data/irulan/astrometry/`, place these index files in the directory `/.../astrometry/data`. 
+This will tell you which index files to download. Wherever `astrometry` has been installed (on `irulan`, in the directory `/data/irulan/astrometry/`), place these index files in the directory `/.../astrometry/data`. 
 
-**(3)** If possible, obtain guesses for the RA and Dec (in degrees), approximate size of the overall image (in degrees), approximate minimum and maximum possible scale of the image (by default, in arcseconds per pixel). These quantities can be used to speed up astrometry.net's field solver, but are **not** necessary. 
+**(3)** If possible, obtain guesses for the RA and Dec (in degrees), approximate size of the overall image (in degrees), approximate minimum and maximum possible scale of the image (by default, in arcseconds per pixel, but can be set by the user). These quantities can be used to speed up astrometry.net's field solver, but are **not** necessary. 
 
 ***
 
@@ -125,11 +126,42 @@ Which creates the object and sets "/exports/yourobject/reduced/" to be the worki
 
      reduced_data.astrometry(roi_x, roi_y, ra_guess, dec_guess, rad_guess, min_scale_guess, max_scale_guess)
 
-If the field is correctly solved, this will produce a new file, `object_r_reduced_wcs.fits`, which contains all of the information needed for astrometric calibration when later handling the region of interest images. 
+If the field is correctly solved, this will produce a new file, `object_r_reduced_wcs.fits`, which contains all of the information needed for astrometric calibration when later handling the ROI images. **Note the location** of this solution and/or store it somewhere safe, e.g. `/data/yourobject/wcs_solns`.
 
+#### Stacking region of interest images and source detection 
 
+For region of interest images, the process is the same as outlined above, excluding the WCS solution preparation. In full:  
 
+     import PESTO_lib 
 
+     fullframes = "/data/yourobject/objects" # NOTE 
+     domeflats = "/data/yourobject/domeflats"
+     location = [fullframes, domeflats]
+     imtype = ["object", "calibration"] 
+     name = "working_directory"
+     target = "/exports/yourobject"
+     name_reduc = "reduced"
+
+     data = PESTO_lib.raw_PESTO_data(location, imtype, name, target)
+     data.produce_lists()
+     data.make_working_directory()
+
+     results = "results_yourobject.txt"
+     data.pyraf_reduction(results)
+     reduced_data = data.extract_reduced_images(target+"/"+name, name_reduc)
+
+We can now merge our new reduced image file (let's say `object_r_reduced.fits` again). If we stored our previous solution as `wcs_soln_yourobject_r.fits` in `/data/yourobject/wcs_solns/`,
+
+     wcs_location = /data/yourobject/wcs_solns/wcs_soln_yourobject_r.fits
+     reduced_data.WCS_merge(wcs_location) 
+
+Note that, if we found an offset between the full-frames and the ROI images, these should be passed to `WCS_merge`. If we again have a +40 offset in x, -20 in y (ROI 40 pix to the right of the full-frame and 20 below):
+
+     reduced_data.WCS_merge(wcs_location, delta_x=40, delta_y=-20)
+
+And we can now look for a specific source. We should have a minimum and maximum bound for the RA and Dec of the source we are interested in. Furthermore, we must select a threshold factor which will allow us to declare whether a cluster of pixels is a source. The default for this quantity is 3.0, which ensures that a source in the reduced image must: 
+* Be a cluster of at least 7 pixels 
+* Have a flux (photon counts at these pixels) larger than the background of the image (computed as the median) **plus** $3 x threshold factor$ 
 
 
 ## lightcurve
