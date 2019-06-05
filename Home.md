@@ -161,7 +161,24 @@ Note that, if we found an offset between the full-frames and the ROI images, the
 
 And we can now look for a specific source. We should have a minimum and maximum bound for the RA and Dec of the source we are interested in. Furthermore, we must select a threshold factor which will allow us to declare whether a cluster of pixels is a source. The default for this quantity is 3.0, which ensures that a source in the reduced image must: 
 * Be a cluster of at least 7 pixels 
-* Have a flux (photon counts at these pixels) larger than the background of the image (computed as the median) **plus** $3 x threshold factor$ 
+* Have a flux (photon counts at these pixels) larger than the background of the image (computed as the median) **plus** 3.0 times the threshold factor 
 
+For images with a very high signal to noise ratio, this factor should be larger to avoid picking out erroneous sources. When noise is more significant, the number should be lower. If we have a total exposure time in the stack of 1 s (e.g. a 100-image stack of 10 ms exposures), a reasonable value would be 2.0. We can then perform photometry:
 
+     ra_bounds = [275.0, 276.0]
+     dec_bounds = [11.3, 11.9]
+     thresh = 2.0
+     reduced_data.photometry(thresh, ra_bounds, dec_bounds, results) 
+
+Where the results argument is passed to ensure that the results of photometry are written to the same results file as is used when doing data reduction. The above does the following: 
+
+**(1)** Use image segmentation via the module `photutils` to detect all sources in the reduced object image and write the properties of **all** sources such as their centroid position, area, errors on these quantities, etc. to a .csv with a name `source_table_object_r_reduced.csv`. 
+
+**(2)** Save a plot showing both the reduced object image and the results of image segmentation to a .png with the name `segmentationtest_object_r_reduced.png`. 
+
+**(3)** Parse all sources for a source within the given RA and Dec bounds. If one is located, the x minima for its position (in pix), y minima, source size (area in pixels), flux (photon counts), and error on this flux are added to the row previously begun in the results file. If no valid source is found, the flat NO SOURCE FOUND is added to the row and the row is ended. 
+
+All of these steps yield just one data point for a light curve: the time, error on time, flux, and error on the flux of a specific source. 
+
+As mentioned, the strength of the PESTO instrument is its exceptional timing resolution. A typical dataset from the instrument might include on the order of 10^5 images with exposures as short as 10 ms. One would then want to create many stacks to yield many points for a light curve. For example, when studying the source MAXI J1820+070, we created stacks of 100 images, each spanning 10 ms for a total stack exposure time of 1 s, and obtained around 5000 data points. This enabled us to produce a light curve with a timebin of size ~ 1 s over an observation period of ~ 1.5 hours. This automation is not available in any of the main scripts supplied here. However, the [examples](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples) directory includes example which we used to automate this process, for instructive purposes. 
 ## lightcurve
