@@ -187,4 +187,5 @@ As mentioned, the strength of the PESTO instrument is its exceptional timing res
 
 ## lightcurve
 
-The light curve is curvy and light-filled across time.
+This script is object-oriented and allows the user to perform timing analysis on observational data taken by the PESTO camera that has been reduced via tools found in `PESTO_lib.py`.
+
