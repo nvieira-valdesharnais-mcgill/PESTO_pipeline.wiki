@@ -186,3 +186,5 @@ All of these steps yield just one data point for a light curve: the time, error 
 As mentioned, the strength of the PESTO instrument is its exceptional timing resolution. A typical dataset from the instrument might include on the order of 10^5 images with exposures as short as 10 ms. One would then want to create many stacks to yield many points for a light curve. For example, when studying the source MAXI J1820+070, we created stacks of 100 images, each spanning 10 ms for a total stack exposure time of 1 s, and obtained around 5000 data points. This enabled us to produce a light curve with a timebin of size ~ 1 s over an observation period of ~ 1.5 hours. Note that noise is more evident in smaller stacks. This automation is not available in any of the main scripts supplied here. However, the [examples](https://github.com/nvieira-valdesharnais-mcgill/PESTO_pipeline/tree/master/examples) directory includes examples which we used to automate this process, for instructive purposes. 
 
 ## lightcurve
+
+The light curve is curvy and light-filled across time.
