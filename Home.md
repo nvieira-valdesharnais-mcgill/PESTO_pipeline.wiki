@@ -187,5 +187,5 @@ As mentioned, the strength of the PESTO instrument is its exceptional timing res
 
 ## lightcurve
 
-This script is object-oriented and allows the user to perform timing analysis on observational data taken by the PESTO camera that has been reduced via tools found in `PESTO_lib.py`.
+This script is object-oriented and allows the user to perform timing analysis on observational data taken by the PESTO camera that has been reduced via tools found in `PESTO_lib.py`. The only external file inputs required are the results files produced by `PESTO_lib.py`. As such, this script can be used off-server as long as the results files are transferred and astropy is installed in the work environment.
 
