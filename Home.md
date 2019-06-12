@@ -189,3 +189,15 @@ As mentioned, the strength of the PESTO instrument is its exceptional timing res
 
 This script is object-oriented and allows the user to perform timing analysis on observational data taken by the PESTO camera that has been reduced via tools found in `PESTO_lib.py`. The only external file inputs required are the results files produced by `PESTO_lib.py`. As such, this script can be used off-server as long as the results files are transferred and astropy is installed in the work environment.
 
+### Cleaning up result files
+
+Result files need to be tidied up before any analysis can be performed. First, we remove unneeded lines that may be missing the target, incomplete, or irregular in total images stacked. We then sort the lines in chronological order and correct for a date transition if one occurs. If the lines are already in order and no date transition occurs during observation, these corrections may be omitted. Finally, we fix the first timestamp to zero and adjust all subsequent timestamps in function of this.
+
+     clean_no_source(results.txt,results_temp_1.txt)
+     clean_broken_lines(results_temp_1.txt,results_temp_2.txt)
+     standardize_stacking(results_temp_2.txt,results_temp_3.txt,num_stacked_images_expected)
+     sort_by_timestamp(results_temp_3.txt,results_temp_4.txt)
+     correct_day_transition(results_temp_4.txt,results_temp_5.txt)
+     set_initial_time_zero(results_temp_5.txt,results_cleaned.txt)
+
+A script to automate these commands may be written if needed. Once the results file has been tidied up, a light curve can be produced from the data.
