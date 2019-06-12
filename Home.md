@@ -193,11 +193,45 @@ This script is object-oriented and allows the user to perform timing analysis on
 
 Result files need to be tidied up before any analysis can be performed. First, we remove unneeded lines that may be missing the target, incomplete, or irregular in total images stacked. We then sort the lines in chronological order and correct for a date transition if one occurs. If the lines are already in order and no date transition occurs during observation, these corrections may be omitted. Finally, we fix the first timestamp to zero and adjust all subsequent timestamps in function of this.
 
-     clean_no_source(results.txt,results_temp_1.txt)
-     clean_broken_lines(results_temp_1.txt,results_temp_2.txt)
-     standardize_stacking(results_temp_2.txt,results_temp_3.txt,num_stacked_images_expected)
-     sort_by_timestamp(results_temp_3.txt,results_temp_4.txt)
-     correct_day_transition(results_temp_4.txt,results_temp_5.txt)
-     set_initial_time_zero(results_temp_5.txt,results_cleaned.txt)
+     clean_no_source("results.txt","results_temp_1.txt")
+     clean_broken_lines("results_temp_1.txt","results_temp_2.txt")
+     standardize_stacking("results_temp_2.txt","results_temp_3.txt",num_stacked_images_expected)
+     sort_by_timestamp("results_temp_3.txt","results_temp_4.txt")
+     correct_day_transition("results_temp_4.txt","results_temp_5.txt")
+     set_initial_time_zero("results_temp_5.txt","results_cleaned.txt")
 
 A script to automate these commands may be written if needed. Once the results file has been tidied up, a light curve can be produced from the data.
+
+### Producing light curves
+
+A light curve is a plot of flux as a function of time and is used in transient event analysis. To plot a light curve, we only need to pass in the cleaned results file to the function. By default, the plot color is black. If the user wants to save the plot for later viewing, a file path to save to is also required.
+
+     lightcurve("results_cleaned.txt","lightcurve.jpg")
+
+### Weather corrections 
+
+Weather corrections can be applied to the data if needed. However, this requires alternate sources to compare with the target source. The more numerous the alternate sources, the better the weather correction is likely to be. Additionally, alternate sources must not be inherently fluctuating. To confirm the non-periodicity of their fluxes, relative photometry can be used to compare for such behavior. A function is provided to these ends. A time threshold to define when two timestamps are close enough in value to be considered equivalent is required.
+
+     relative_photometry(threshold_value,"results_cleaned_alt_1.txt",results_cleaned_alt_2.txt,"relative.jpg")
+
+To perform weather corrections, processed and cleaned result files of stable alternate sources must be passed to a function which builds and saved a weather database file for future reference. Corrections are performed under the assumption that the brightest flux in the light curve is the constant incoming flux of the alternate source, and all dimming results from the ongoing weather conditions. As such, a ratio between the observed flux and the expected flux is produced for each timestamp of each alternate source and saved to the weather database.
+
+     build_weather_database("weather_database.txt",["results_cleaned_alt_1.txt","results_cleaned_alt_2.txt"])
+
+Weather corrections are then applied by passing this database to weather correction function. This functions finds for each target timestamp the nearest timestamps for each alternate source and averages their corrective ratios. This average ratio for each target timestamp is then applied to each of the target fluxes. If the nearest timestamp for an alternate source is too far from the target timestamp, the alternate source's ratio is omitted. If there are no timestamps near enough from any alternate source, the target timestamp is not corrected for and instead omitted.
+
+     correct_weather("weather_database.txt", "results_cleaned_target.txt", "results_corrected_target.txt")
+
+Though no functionality for fitting the corrective ratios to a model was implemented, this could be easily incorporated into the weather correction function if desired.
+
+### Detecting quasi-periodic oscillations
+
+Quasi-periodic oscillations (QPOs) is a near-periodic trend of fluxes over time. These can be found by plotting Lomb-Scargle periodograms and analyzing the spread for significant peaks. False alarm levels can be overlaid on the periodogram to help estimate by eye the likelihood that a peak may instead result from Gaussian noise. The frequency spread can be limited to a range if needed, The number of sinusoidal terms in the periodogram model may be specified as well. A Poisson correction can also be applied.
+
+     QPO_detect("results_corrected_target.txt","QPO.png")
+
+Significant peaks found in the periodogram can be fit with a Lorentzian to obtain the QPO's characteristics. A six-Lorentzian fitter is provided and can be easily modified if desired.
+
+# Acknowledgements
+
+We would like to acknowledge Dr. Daryl Haggard and Dr. John Ruan of McGill University, François-René Lachapelle of Université de Montréal, Sylvie Beaulieu of Observatoire du Mont-Mégantic and Dr. Tom Maccarone of Texas Tech University for their time in both review and in advice on our work. We can be reached at valerie (dot) desharnais (at) mail (dot) mcgill (dot) ca and at nicholas (dot) vieira (at) mail (dot) mcgill (dot) ca if needed.
