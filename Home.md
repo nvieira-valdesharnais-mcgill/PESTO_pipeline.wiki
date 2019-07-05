@@ -47,7 +47,7 @@ We assume here that you installed iraf correctly. `pyraf` is a Python wrapper wh
 
 To match your home directory and user id. 
 
-### astropy & photutils 
+### astropy, astroquery, photutils 
 
 Installing these is straightforward with `conda`, `pip`, etc. and you likely already have at least `astropy` on your own machine/on whichever server you're accessing. 
 
