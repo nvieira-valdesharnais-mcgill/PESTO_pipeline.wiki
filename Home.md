@@ -175,7 +175,7 @@ For images with a very high signal to noise ratio, this factor should be larger 
 
 Where the results argument is passed to ensure that the results of photometry are written to the same results file as is used when doing data reduction. The above calls `aperturephotometry.py` and does the following: 
 
-**(1)** Use image segmentation via the module `photutils` to detect all sources in the reduced object image and write the properties of **all** sources such as their centroid position, area, errors on these quantities, etc. to a .csv with a name `source_table_object_r_reduced.csv`. 
+**(1)** Use image segmentation via the module `photutils` to detect all sources in the reduced object image and write the properties of **all** sources such as their centroid position, area, errors on these quantities, etc. to a .csv with a name `segmentation_table_object_r_reduced.csv`. 
 
 **(2)** Save a plot showing both the reduced object image and the results of image segmentation to a .png with the name `segmentationtest_object_r_reduced.png`. 
 
